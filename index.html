@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Socket.IO</title>
+  </head>
+  <body>
+    <h1>Chat simple</h1>
+    <input id="msg" autocomplete="off" />
+    <button onclick="send()">Enviar</button>
+    <ul id="mensajes"></ul>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      const socket = io();
+
+      function send() {
+        const msg = document.getElementById('msg').value;
+        socket.emit('mensaje', msg);
+      }
+
+      socket.on('mensaje', (data) => {
+        const li = document.createElement('li');
+        li.textContent = data;
+        document.getElementById('mensajes').appendChild(li);
+      });
+    </script>
+  </body>
+</html>
